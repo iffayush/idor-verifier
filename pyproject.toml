@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idor-verifier"
+version = "0.1.0"
+description = "Finds broken access control in Flask source code, then proves it on the running app"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+idor-verifier = "idor_verifier.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["idor_verifier*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

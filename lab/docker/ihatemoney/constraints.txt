@@ -1,0 +1,31 @@
+# Direct dependencies: the exact pins from the app's own setup.py.
+blinker==1.4
+email-validator==1.0.4
+Flask==1.1.1
+Flask-Babel==0.12.2
+Flask-Cors==3.0.8
+Flask-Mail==0.9.1
+Flask-Migrate==2.5.3
+Flask-RESTful==0.3.7
+Flask-Script==2.0.6
+Flask-SQLAlchemy==2.4.0
+Flask-WTF==0.14.3
+itsdangerous==1.1.0
+Jinja2==2.10.1
+six==1.14.0
+WTForms==2.2.1
+Werkzeug==0.16.1
+# Indirect dependencies: not pinned by the app, held at June 2020 versions.
+alembic==1.4.2
+aniso8601==8.0.0
+Babel==2.8.0
+click==7.1.2
+dnspython==1.16.0
+gunicorn==20.0.4
+idna==2.9
+Mako==1.1.3
+MarkupSafe==1.1.1
+python-dateutil==2.8.1
+python-editor==1.0.4
+pytz==2020.1
+SQLAlchemy==1.3.17

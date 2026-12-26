@@ -1,0 +1,37 @@
+name: idorlab-flaskblog
+
+x-hardening: &hardening
+  dns: ["127.0.0.1"] # no working resolver, so the app cannot reach outside hosts by name
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:1283/signup', timeout=3)"]
+    interval: 60s
+    timeout: 5s
+    start_period: 30s
+    start_interval: 1s
+
+services:
+  vuln:
+    <<: *hardening
+    image: idorlab-flaskblog:2.8.0
+    container_name: idorlab-flaskblog-vuln
+    build:
+      context: .
+      additional_contexts:
+        src: ../../targets/flaskblog-2.8.0
+      args:
+        VERSION: "2.8.0"
+    ports: ["127.0.0.1:18301:1283"]
+
+  fixed:
+    <<: *hardening
+    image: idorlab-flaskblog:3.0.0
+    container_name: idorlab-flaskblog-fixed
+    build:
+      context: .
+      additional_contexts:
+        src: ../../targets/flaskblog-3.0.0
+      args:
+        VERSION: "3.0.0"
+    ports: ["127.0.0.1:18302:1283"]
