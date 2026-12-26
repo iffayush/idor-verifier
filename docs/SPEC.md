@@ -12,7 +12,7 @@ effect, then proves each one on the running app with two users.
 |---|---|---|
 | 0.1 Code (done) | List every route; flag suspicious code | Both rules catch the practice bugs and stop flagging that code once it is fixed |
 | 0.2 Proof (done) | Try each finding on the running app with two users | Each practice bug gets the right verdict on its vulnerable and fixed versions |
-| 0.3 Measure | Run on the held-out apps | Results are published, including misses |
+| 0.3 Measure ([code half done](RESULTS-0.3.md)) | Run on the held-out apps | Results are published, including misses |
 
 ## Rules
 
@@ -55,7 +55,7 @@ practice bugs, so IDOR Verifier reads the object back as its owner.
 - A plan is Python code that IDOR Verifier runs, so only use plans you trust.
 - If IDOR Verifier can't understand something, it says so. A silently skipped route looks like a safe one.
 - Rules are built on the practice apps only: I Hate Money, BookLogr, FlaskBlog.
-- Held out until 0.3, not to be scanned or read before then: FlaskBB, PowerDNS-Admin, Alerta,
+- Held out until 0.3, and first scanned on 27 December 2026 with the rules frozen: FlaskBB, PowerDNS-Admin, Alerta,
   OdoDash, DocsGPT, Calibre-Web, FitTrackee.
 
 ## The question 0.3 answers

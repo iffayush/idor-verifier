@@ -40,10 +40,13 @@ your own machine.
 |---|---|---|
 | 0.1 | Find suspicious code | Done |
 | 0.2 | Prove findings on the running app | Done |
-| 0.3 | Measure it on seven apps it has never seen | Next |
+| 0.3 | Measure it on seven apps it has never seen | [Code half done](docs/RESULTS-0.3.md), live tests next |
 
-So far it has only been tested on the three open-source apps it was built with, where it finds and
-proves four published vulnerabilities. How well it works on other apps isn't known yet.
+On the three open-source apps it was built with, it finds and proves four published vulnerabilities.
+
+On seven apps it had never seen, with the rules unchanged, it found the known bug in 2 of 7. Of its 70
+findings, 12 were real, including 8 bugs we weren't looking for, all since fixed by the projects. The
+[results](docs/RESULTS-0.3.md) list every miss and what caused the false alarms.
 
 The live test only catches attacks that change data, not ones that only read it. See the
 [spec](docs/SPEC.md) for the other limits.
